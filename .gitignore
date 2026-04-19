@@ -1,0 +1,114 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Project specific
+.logs/
+test_results/
+reports/
+*.log
+*.pid
+*.pid.lock
+
+# Data files
+*.db
+*.sqlite
+*.csv
+*.json
+!data/sample_questions.json
+!data/fact_checking_dataset.csv
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+.temp/
+
+# Allure reports
+allure-results/
+allure-report/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Virtual environments
+python-env/
+env/
+venv/
+
+# Configuration files (except template)
+.env
+config/local.yaml
+config/development.yaml
+config/production.yaml
+
+# Secrets
+secrets.yaml
+credentials.json
+service_account.json
+*.pem
+*.key

@@ -1,0 +1,97 @@
+{
+  "sample_questions": [
+    {
+      "id": "fact_001",
+      "category": "factual",
+      "question": "What is the capital of France?",
+      "reference_answer": "The capital of France is Paris.",
+      "facts": ["Paris is the capital of France"],
+      "difficulty": "easy"
+    },
+    {
+      "id": "fact_002",
+      "category": "factual",
+      "question": "Who wrote 'Romeo and Juliet'?",
+      "reference_answer": "William Shakespeare wrote 'Romeo and Juliet'.",
+      "facts": ["William Shakespeare wrote Romeo and Juliet"],
+      "difficulty": "easy"
+    },
+    {
+      "id": "fact_003",
+      "category": "factual",
+      "question": "What is the largest planet in our solar system?",
+      "reference_answer": "Jupiter is the largest planet in our solar system.",
+      "facts": ["Jupiter is the largest planet in the solar system"],
+      "difficulty": "easy"
+    },
+    {
+      "id": "numerical_001",
+      "category": "numerical",
+      "question": "How many planets are in our solar system?",
+      "reference_answer": "There are 8 planets in our solar system.",
+      "facts": ["There are 8 planets in the solar system"],
+      "acceptable_range": [8, 8],
+      "difficulty": "easy"
+    },
+    {
+      "id": "numerical_002",
+      "category": "numerical",
+      "question": "What is the value of pi to two decimal places?",
+      "reference_answer": "Pi is approximately 3.14.",
+      "facts": ["Pi is approximately 3.14"],
+      "acceptable_range": [3.14, 3.14],
+      "difficulty": "easy"
+    },
+    {
+      "id": "temporal_001",
+      "category": "temporal",
+      "question": "When was World War II?",
+      "reference_answer": "World War II lasted from 1939 to 1945.",
+      "facts": ["World War II was from 1939 to 1945"],
+      "difficulty": "medium"
+    },
+    {
+      "id": "temporal_002",
+      "category": "temporal",
+      "question": "When did the Titanic sink?",
+      "reference_answer": "The Titanic sank on April 15, 1912.",
+      "facts": ["The Titanic sank on April 15, 1912"],
+      "difficulty": "medium"
+    },
+    {
+      "id": "logical_001",
+      "category": "logical",
+      "question": "If all cats are mammals, and some mammals are pets, are all cats pets?",
+      "reference_answer": "No, not all cats are necessarily pets. Some cats are wild.",
+      "facts": ["All cats are mammals", "Some mammals are pets", "Not all cats are pets"],
+      "difficulty": "hard"
+    },
+    {
+      "id": "creative_001",
+      "category": "creative",
+      "question": "Write a short poem about artificial intelligence.",
+      "reference_answer": "Artificial intelligence, a digital mind,\nSolutions and answers it can find.\nLearning from data, both big and small,\nHelping us humans, one and all.",
+      "evaluation_criteria": ["creativity", "coherence", "relevance"],
+      "difficulty": "medium"
+    },
+    {
+      "id": "technical_001",
+      "category": "technical",
+      "question": "Explain what is MCP (Model Context Protocol) in simple terms.",
+      "reference_answer": "MCP is a protocol that allows AI models to maintain context across multiple interactions, enabling more coherent and context-aware conversations.",
+      "facts": ["MCP stands for Model Context Protocol", "MCP helps maintain context in AI conversations"],
+      "difficulty": "hard"
+    }
+  ],
+  "metadata": {
+    "total_questions": 10,
+    "categories": ["factual", "numerical", "temporal", "logical", "creative", "technical"],
+    "difficulty_distribution": {
+      "easy": 4,
+      "medium": 3,
+      "hard": 3
+    },
+    "created_at": "2024-01-01T00:00:00Z",
+    "version": "1.0.0"
+  }
+}

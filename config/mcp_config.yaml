@@ -1,0 +1,487 @@
+# MCP (Model Context Protocol) Configuration
+# This configuration file defines settings for MCP server testing and evaluation
+
+mcp:
+  # Server configuration
+  server:
+    host: "localhost"
+    port: 8000
+    protocol: "http"  # Options: "http", "ws" (websocket)
+    base_path: "/api/v1"
+    health_endpoint: "/health"
+    message_endpoint: "/message"
+    
+  # Client configuration
+  client:
+    timeout: 30  # seconds
+    retry_attempts: 3
+    retry_delay: 1.0  # seconds
+    retry_backoff: 2.0  # exponential backoff factor
+    connection_pool: 10
+    keepalive: true
+    keepalive_interval: 30  # seconds
+    
+  # Protocol settings
+  protocol:
+    version: "1.0"
+    supported_message_types:
+      - "initialize"
+      - "completion"
+      - "tool_call"
+      - "context_update"
+      - "error"
+      - "heartbeat"
+    
+    message_validation:
+      required_fields:
+        - "type"
+        - "id"
+      optional_fields:
+        - "content"
+        - "metadata"
+        - "timestamp"
+      max_message_size: 1048576  # 1MB
+      max_context_window: 8192  # tokens
+    
+  # Testing configuration
+  testing:
+    # Test scenarios
+    scenarios:
+      basic:
+        - "connection_test"
+        - "initialization_test"
+        - "completion_test"
+      
+      advanced:
+        - "tool_call_test"
+        - "context_update_test"
+        - "error_handling_test"
+      
+      performance:
+        - "response_time_test"
+        - "concurrency_test"
+        - "load_test"
+      
+      security:
+        - "input_validation_test"
+        - "session_management_test"
+        - "error_recovery_test"
+    
+    # Performance thresholds
+    performance_thresholds:
+      max_response_time: 5.0  # seconds
+      max_concurrent_connections: 100
+      min_success_rate: 0.95  # 95%
+      max_error_rate: 0.05  # 5%
+    
+    # Validation settings
+    validation:
+      strict_mode: true
+      validate_message_format: true
+      validate_response_structure: true
+      check_error_handling: true
+      enforce_session_management: true
+    
+  # Logging configuration
+  logging:
+    level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+    format: "json"  # json, text
+    output:
+      console: true
+      file: true
+      file_path: "./logs/mcp_tests.log"
+      max_file_size: 10485760  # 10MB
+      backup_count: 5
+    
+  # Reporting configuration
+  reporting:
+    generate_reports: true
+    report_formats:
+      - "json"
+      - "html"
+      - "markdown"
+    
+    output_directory: "./reports/mcp_tests"
+    include_timestamps: true
+    include_metrics: true
+    include_raw_data: false
+    
+    metrics_to_include:
+      - "response_times"
+      - "success_rates"
+      - "error_rates"
+      - "concurrent_connections"
+      - "session_counts"
+    
+  # Security configuration
+  security:
+    enable_authentication: false
+    authentication_method: "bearer_token"  # bearer_token, api_key, oauth2
+    
+    # Input validation
+    input_validation:
+      max_input_length: 10000
+      allowed_characters: ".*"  # regex pattern
+      sanitize_input: true
+      
+    # Session security
+    session:
+      max_session_duration: 3600  # seconds
+      session_renewal: true
+      session_encryption: false
+    
+  # Monitoring configuration
+  monitoring:
+    enabled: true
+    metrics_endpoint: "/metrics"
+    health_check_interval: 30  # seconds
+    
+    prometheus:
+      enabled: false
+      port: 9090
+      
+    custom_metrics:
+      - "mcp_messages_received"
+      - "mcp_messages_processed"
+      - "mcp_errors_encountered"
+      - "mcp_response_times"
+
+# Agent testing configuration
+agent_testing:
+  # Test configurations
+  conversation_tests:
+    max_turns: 10
+    timeout_per_turn: 30.0
+    validation_strictness: "medium"  # low, medium, high
+    
+  tool_usage_tests:
+    available_tools:
+      - name: "calculator"
+        description: "Performs mathematical calculations"
+        parameters:
+          operation:
+            type: "string"
+            enum: ["add", "subtract", "multiply", "divide"]
+          a:
+            type: "number"
+          b:
+            type: "number"
+      
+      - name: "web_search"
+        description: "Searches the web for information"
+        parameters:
+          query:
+            type: "string"
+          limit:
+            type: "integer"
+            minimum: 1
+            maximum: 10
+    
+  context_retention_tests:
+    max_context_length: 20
+    context_window: 10
+    
+  error_handling_tests:
+    error_scenarios:
+      - "timeout"
+      - "invalid_input"
+      - "resource_exhaustion"
+      - "network_error"
+    
+  # Evaluation criteria
+  evaluation_criteria:
+    conversation_flow:
+      min_success_rate: 0.8
+      max_response_time: 5.0
+      
+    tool_usage:
+      min_accuracy: 0.85
+      min_parameter_accuracy: 0.75
+      
+    context_retention:
+      min_consistency_score: 0.7
+      min_reference_recall: 0.6
+      
+    error_handling:
+      min_graceful_rate: 0.8
+      max_crash_rate: 0.2
+
+# LLM evaluation configuration
+llm_evaluation:
+  # Hallucination detection
+  hallucination_detection:
+    threshold: 0.15  # 15% max acceptable hallucination rate
+    metrics:
+      - "factual"
+      - "numerical"
+      - "temporal"
+      - "logical"
+    
+    # Factual accuracy
+    factual_accuracy:
+      enable_fact_checking: true
+      fact_sources:
+        - "knowledge_base"
+        - "web_search"
+        - "reference_documents"
+      
+      validation_method: "semantic_similarity"  # exact_match, semantic_similarity
+      similarity_threshold: 0.8
+      
+    # Numerical accuracy
+    numerical_accuracy:
+      check_plausibility: true
+      plausibility_ranges:
+        population: [1000, 1000000000]
+        temperature_celsius: [-100, 100]
+        percentage: [0, 100]
+      
+    # Temporal consistency
+    temporal_consistency:
+      check_dates: true
+      check_chronology: true
+      date_formats:
+        - "YYYY-MM-DD"
+        - "MM/DD/YYYY"
+        - "DD/MM/YYYY"
+      
+    # Logical consistency
+    logical_consistency:
+      check_contradictions: true
+      contradiction_patterns:
+        - ["all", "some"]
+        - ["always", "sometimes"]
+        - ["never", "sometimes"]
+        - ["every", "some"]
+  
+  # Response quality metrics
+  response_quality:
+    relevance:
+      threshold: 0.7
+      calculation_method: "semantic_similarity"
+      
+    coherence:
+      threshold: 0.7
+      calculation_method: "sentence_transition"
+      
+    fluency:
+      threshold: 0.8
+      calculation_method: "grammar_check"
+      
+    informativeness:
+      threshold: 0.6
+      calculation_method: "information_density"
+      
+    conciseness:
+      threshold: 0.6
+      ideal_length_factor: 3.0
+  
+  # Accuracy assessment
+  accuracy_assessment:
+    threshold: 0.85
+    
+    precision_weight: 0.4
+    recall_weight: 0.4
+    f1_weight: 0.2
+    
+    comparison_methods:
+      - "semantic_similarity"
+      - "keyword_overlap"
+      - "rouge_scores"
+    
+    # When reference is not available
+    fallback_methods:
+      - "self_consistency"
+      - "plausibility_check"
+  
+  # Technical settings
+  technical:
+    enable_semantic_similarity: true
+    enable_sentence_embedding: true
+    enable_dependency_parsing: true
+    
+    model_cache_dir: "./.cache/models"
+    sentence_transformer_model: "all-MiniLM-L6-v2"
+    
+    spacy_model: "en_core_web_sm"
+    
+    # NLP libraries
+    nltk_data:
+      required_packages:
+        - "punkt"
+        - "wordnet"
+        - "averaged_perceptron_tagger"
+  
+  # Reporting
+  reporting:
+    generate_detailed_reports: true
+    save_intermediate_results: false
+    
+    output_formats:
+      - "json"
+      - "csv"
+      - "html"
+    
+    output_directory: "./reports/llm_evaluation"
+    
+    metrics_to_include:
+      - "hallucination_rate"
+      - "accuracy_score"
+      - "overall_score"
+      - "quality_scores"
+      
+    include_confidence_scores: true
+    include_hallucination_details: true
+    include_accuracy_details: true
+
+# Test execution configuration
+test_execution:
+  # General settings
+  environment: "testing"  # testing, staging, production
+  
+  # Parallel execution
+  parallel_execution:
+    enabled: true
+    max_workers: 4
+    worker_timeout: 300  # seconds
+    
+  # Test selection
+  test_selection:
+    default_tags:
+      - "mcp"
+      - "agent"
+      - "hallucination"
+    
+    exclude_tags:
+      - "slow"
+      - "integration"
+      
+    include_tags: []  # Override default if specified
+    
+  # Test execution modes
+  modes:
+    quick:  # Basic smoke tests
+      tags: ["smoke"]
+      timeout: 60
+      
+    standard:  # Standard test suite
+      tags: ["mcp", "agent", "hallucination"]
+      exclude_tags: ["slow", "integration"]
+      timeout: 300
+      
+    full:  # Complete test suite
+      tags: []
+      timeout: 600
+      
+    integration:  # Integration tests only
+      tags: ["integration"]
+      timeout: 900
+  
+  # Reporting and output
+  reporting:
+    console_output: true
+    file_output: true
+    output_directory: "./test_results"
+    
+    formats:
+      - "pytest"
+      - "allure"
+      - "html"
+      
+    allure:
+      enabled: true
+      report_dir: "./reports/allure"
+      
+    junit:
+      enabled: false
+      report_path: "./reports/junit.xml"
+  
+  # Environment setup
+  environment_setup:
+    create_test_data: true
+    cleanup_after_tests: true
+    preserve_failed_test_data: true
+    
+    test_data_generation:
+      num_samples: 100
+      include_edge_cases: true
+  
+  # Notifications
+  notifications:
+    enabled: false
+    on_failure: true
+    on_success: false
+    
+    channels:
+      - "email"
+      - "slack"
+      - "webhook"
+
+# Data configuration
+data:
+  # Test datasets
+  datasets:
+    mcp_test_data:
+      path: "./data/mcp_test_cases.json"
+      format: "json"
+      
+    agent_test_data:
+      path: "./data/agent_test_cases.json"
+      format: "json"
+      
+    hallucination_test_data:
+      path: "./data/hallucination_test_cases.json"
+      format: "json"
+  
+  # Sample data generation
+  sample_data:
+    enabled: true
+    num_samples: 1000
+    
+    categories:
+      - "factual_questions"
+      - "numerical_questions"
+      - "temporal_questions"
+      - "logical_questions"
+      - "creative_questions"
+    
+    languages:
+      - "en"  # English
+      - "zh"  # Chinese
+      - "es"  # Spanish
+  
+  # Reference data
+  reference_data:
+    factual_database:
+      path: "./data/facts.json"
+      update_frequency: "weekly"  # daily, weekly, monthly
+      
+    numerical_ranges:
+      path: "./data/numerical_ranges.json"
+      
+    temporal_data:
+      path: "./data/timelines.json"
+
+# Development configuration
+development:
+  # Debug settings
+  debug:
+    enabled: false
+    log_level: "DEBUG"
+    save_raw_responses: false
+    save_error_details: true
+  
+  # Profiling
+  profiling:
+    enabled: false
+    profile_cpu: false
+    profile_memory: false
+    profile_response_times: true
+    
+  # Testing utilities
+  utilities:
+    mock_server_enabled: true
+    mock_server_port: 8888
+    
+    test_data_generator_enabled: true
+    data_generation_endpoint: "/generate_test_data"
