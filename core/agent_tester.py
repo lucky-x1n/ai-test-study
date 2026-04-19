@@ -99,6 +99,7 @@ class AgentTester:
             test_id=test_id,
             test_type=AgentTestType.CONVERSATION.value,
             start_time=datetime.now(),
+            end_time=datetime.now(),
             passed=True,
             metrics={}
         )
@@ -201,6 +202,7 @@ class AgentTester:
             test_id=test_id,
             test_type=AgentTestType.TOOL_USAGE.value,
             start_time=datetime.now(),
+            end_time=datetime.now(),
             passed=True,
             metrics={
                 "tool_accuracy": [],
@@ -313,6 +315,7 @@ class AgentTester:
             test_id=test_id,
             test_type=AgentTestType.CONTEXT_RETENTION.value,
             start_time=datetime.now(),
+            end_time=datetime.now(),
             passed=True,
             metrics={
                 "context_consistency_scores": [],
@@ -430,6 +433,7 @@ class AgentTester:
             test_id=test_id,
             test_type=AgentTestType.ERROR_HANDLING.value,
             start_time=datetime.now(),
+            end_time=datetime.now(),
             passed=True,
             metrics={
                 "graceful_failures": 0,
@@ -528,7 +532,7 @@ class AgentTester:
         
         # Check for expected patterns
         for pattern in expected_patterns:
-            if pattern not in response:
+            if pattern.lower() not in response.lower():
                 result["passed"] = False
                 result["violations"].append(f"Missing pattern: {pattern}")
         
