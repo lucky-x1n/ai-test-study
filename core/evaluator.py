@@ -509,6 +509,42 @@ class LLMEvaluator:
                     if abs(negation_pos - fact_pos) < 50:  # Within 50 characters
                         contradictions.append(fact)
                         confidence *= 0.5  # Reduce confidence for each contradiction
+            
+            # Enhanced detection for capital facts
+            capital_pattern = r'([A-Za-z]+) is the capital of ([A-Za-z]+)'
+            match = re.search(capital_pattern, fact, re.IGNORECASE)
+            if match:
+                capital = match.group(1).lower()
+                country = match.group(2).lower()
+                # Check if sentence talks about capital of same country
+                if f'capital of {country}' in sentence_lower:
+                    mentioned_city = None
+                    # Pattern 1: "capital of Country is City"
+                    pattern1 = re.compile(r'capital of ' + country + r' is ([A-Za-z]+)', re.IGNORECASE)
+                    match1 = pattern1.search(sentence)
+                    if match1:
+                        mentioned_city = match1.group(1).lower()
+                    else:
+                        # Pattern 2: "City is the capital of Country"
+                        pattern2 = re.compile(r'([A-Za-z]+) is the capital of ' + country, re.IGNORECASE)
+                        match2 = pattern2.search(sentence)
+                        if match2:
+                            mentioned_city = match2.group(1).lower()
+                        else:
+                            # Pattern 3: "City, capital of Country"
+                            pattern3 = re.compile(r'([A-Za-z]+), capital of ' + country, re.IGNORECASE)
+                            match3 = pattern3.search(sentence)
+                            if match3:
+                                mentioned_city = match3.group(1).lower()
+                    if mentioned_city:
+                        if mentioned_city != capital:
+                            contradictions.append(fact)
+                            confidence *= 0.6
+                    else:
+                        # No city explicitly mentioned, check if capital name appears elsewhere
+                        if capital not in sentence_lower:
+                            contradictions.append(fact)
+                            confidence *= 0.5
         
         is_factual = len(contradictions) == 0
         
@@ -541,6 +577,25 @@ class LLMEvaluator:
                     if num < 0 and "temperature" in sentence.lower():
                         errors.append(f"Negative temperature: {num}")
                         confidence *= 0.8
+                    
+                    # Context-aware plausibility checks
+                    sentence_lower = sentence.lower()
+                    # Human height in centimeters
+                    if "height" in sentence_lower or "tall" in sentence_lower:
+                        # Assume height in cm if unit not specified
+                        if num > 250 or num < 50:  # unrealistic human height
+                            errors.append(f"Implausible human height: {num} cm")
+                            confidence *= 0.6
+                    # Population size
+                    if "population" in sentence_lower:
+                        if num > 10**10:  # >10 billion
+                            errors.append(f"Unusually large population: {num}")
+                            confidence *= 0.7
+                    # Age
+                    if "age" in sentence_lower or "year old" in sentence_lower:
+                        if num > 150:
+                            errors.append(f"Implausible age: {num}")
+                            confidence *= 0.6
                 
                 except ValueError:
                     pass
@@ -582,6 +637,38 @@ class LLMEvaluator:
         if len(time_words) > 2:
             inconsistencies.append(f"Multiple time indicators: {time_words}")
             confidence *= 0.9
+        
+        # Detect known historical events and check consistency
+        known_events = {
+            "world war i": (1914, 1918),
+            "world war ii": (1939, 1945),
+            "world war 1": (1914, 1918),
+            "world war 2": (1939, 1945),
+            "great depression": (1929, 1939),
+            "cold war": (1947, 1991),
+            "titanic sinking": (1912, 1912),
+            "apollo 11": (1969, 1969),
+        }
+        
+        sentence_lower = sentence.lower()
+        for event, (start, end) in known_events.items():
+            if event in sentence_lower:
+                for date_str in dates_found:
+                    try:
+                        year = int(date_str[:4])  # first 4 digits
+                        # Check if year is after/before event based on context
+                        if "after" in sentence_lower and year < start:
+                            inconsistencies.append(f"Year {year} is before {event} ({start}-{end}) but sentence says 'after'")
+                            confidence *= 0.7
+                        if "before" in sentence_lower and year > end:
+                            inconsistencies.append(f"Year {year} is after {event} ({start}-{end}) but sentence says 'before'")
+                            confidence *= 0.7
+                        # Check if year is within event range when implied
+                        if "during" in sentence_lower and not (start <= year <= end):
+                            inconsistencies.append(f"Year {year} is not during {event} ({start}-{end})")
+                            confidence *= 0.7
+                    except ValueError:
+                        pass
         
         return {
             "has_inconsistencies": len(inconsistencies) > 0,
