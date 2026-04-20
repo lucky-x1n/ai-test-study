@@ -320,7 +320,7 @@ class CustomEvaluator(BaseEvaluator):
 - **data/**：用于练习的样本数据集
 
 ### 推荐阅读
-1. [模型上下文协议规范](https:// spec.Modelcontextprotocol.io/)
+1. [模型上下文协议规范](https://spec.Modelcontextprotocol.io/)
 2. 《测试 AI 系统：实用指南》
 3. 《大语言模型评估：方法与指标》
 4. 《基于智能体的系统测试模式》
