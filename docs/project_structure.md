@@ -1,247 +1,247 @@
-# AI Testing Study - Project Structure
+# AI 测试研究 - 项目结构
 
-This document outlines the project structure, explaining the purpose of each directory and file.
+本文档概述了项目结构，解释了每个目录和文件的用途。
 
-## Project Overview
+## 项目概述
 
 ```
 ai-test-study/
-├── README.md                 # Project documentation and overview
-├── pyproject.toml           # Python project configuration and dependencies
-├── requirements.txt         # Python dependencies (legacy)
-├── .env.example            # Environment variables template
-├── .gitignore              # Git ignore rules
-├── pytest.ini              # Pytest configuration
-├── config/                 # Configuration files
-│   └── mcp_config.yaml    # MCP and testing configuration
-├── core/                   # Core implementation modules
+├── README.md                 # 项目文档和概述
+├── pyproject.toml           # Python 项目配置和依赖项
+├── requirements.txt         # Python 依赖项（遗留版本）
+├── .env.example            # 环境变量模板
+├── .gitignore              # Git 忽略规则
+├── pytest.ini              # Pytest 配置
+├── config/                 # 配置文件
+│   └── mcp_config.yaml    # MCP 和测试配置
+├── core/                   # 核心实现模块
 │   ├── __init__.py
-│   ├── mcp_client.py      # MCP protocol client and testing
-│   ├── agent_tester.py    # Agent behavior testing framework
-│   └── evaluator.py       # LLM evaluation and hallucination detection
-├── tests/                  # Test suites
+│   ├── mcp_client.py      # MCP 协议客户端和测试
+│   ├── agent_tester.py    # 智能体行为测试框架
+│   └── evaluator.py       # 大语言模型（LLM）评估和幻觉检测
+├── tests/                  # 测试套件
 │   ├── __init__.py
-│   ├── test_mcp_protocol.py    # MCP protocol tests
-│   ├── test_agent_behavior.py  # Agent behavior tests
-│   └── test_hallucination.py   # Hallucination detection tests
-├── data/                   # Sample datasets
-│   ├── sample_questions.json     # Sample questions for evaluation
-│   └── fact_checking_dataset.csv # Fact-checking dataset
-├── scripts/                # Utility scripts
-│   └── run_evaluation.py  # Command-line evaluation tool
-├── examples/               # Example implementations
-│   └── mcp_server_example.py  # Simple MCP server example
-└── docs/                   # Documentation
-    ├── evaluation_metrics.md  # Detailed evaluation metrics
-    └── project_structure.md   # This file
+│   ├── test_mcp_protocol.py    # MCP 协议测试
+│   ├── test_agent_behavior.py  # 智能体行为测试
+│   └── test_hallucination.py   # 幻觉检测测试
+├── data/                   # 示例数据集
+│   ├── sample_questions.json     # 用于评估的示例问题
+│   └── fact_checking_dataset.csv # 事实核查数据集
+├── scripts/                # 实用脚本
+│   └── run_evaluation.py  # 命令行评估工具
+├── examples/               # 示例实现
+│   └── mcp_server_example.py  # 简单的 MCP 服务器示例
+└── docs/                   # 文档
+    ├── evaluation_metrics.md  # 详细的评估指标说明
+    └── project_structure.md   # 本文件
 ```
 
-## Detailed Description
+## 详细说明
 
-### Root Directory
+### 根目录
 
-| File | Purpose |
+| 文件 | 用途 |
 |------|---------|
-| `README.md` | Main project documentation, installation, usage, examples |
-| `pyproject.toml` | Modern Python project configuration with dependencies |
-| `requirements.txt` | Legacy dependencies file (for compatibility) |
-| `.env.example` | Template for environment variables |
-| `.gitignore` | Files and directories to ignore in Git |
-| `pytest.ini` | Pytest configuration for test execution |
+| `README.md` | 主要项目文档，包含安装、使用方法、示例等 |
+| `pyproject.toml` | 现代 Python 项目配置文件，包含依赖项管理 |
+| `requirements.txt` | 遗留依赖项文件（用于兼容） |
+| `.env.example` | 环境变量模板文件 |
+| `.gitignore` | Git 需忽略的文件和目录规则 |
+| `pytest.ini` | 用于测试执行的 Pytest 配置 |
 
-### config/ - Configuration Files
+### config/ - 配置文件
 
-Contains all configuration files for the project.
+包含项目的所有配置文件。
 
-| File | Purpose |
+| 文件 | 用途 |
 |------|---------|
-| `mcp_config.yaml` | Comprehensive configuration for MCP testing, agent evaluation, and hallucination detection |
+| `mcp_config.yaml` | MCP 测试、智能体评估和幻觉检测的综合配置 |
 
-### core/ - Core Implementation
+### core/ - 核心实现
 
-Contains the main implementation modules.
+包含主要的实现模块。
 
 #### `core/mcp_client.py`
-- MCP (Model Context Protocol) client implementation
-- Connection management and protocol handling
-- Test runner for MCP server compliance
-- Performance measurement and reporting
+- MCP（模型上下文协议）客户端实现
+- 连接管理和协议处理
+- MCP 服务器合规性测试运行器
+- 性能测量和报告生成
 
 #### `core/agent_tester.py`
-- Agent behavior testing framework
-- Conversation flow testing
-- Tool usage validation
-- Context retention assessment
-- Error handling evaluation
+- 智能体行为测试框架
+- 对话流程测试
+- 工具使用验证
+- 上下文保留评估
+- 错误处理评估
 
 #### `core/evaluator.py`
-- LLM response evaluation and hallucination detection
-- Factual accuracy assessment
-- Response quality metrics (relevance, coherence, fluency)
-- Batch evaluation and reporting
+- 大语言模型（LLM）响应评估和幻觉检测
+- 事实准确性评估
+- 响应质量指标（相关性、连贯性、流畅性）
+- 批量评估和报告生成
 
-### tests/ - Test Suites
+### tests/ - 测试套件
 
-Contains comprehensive test suites for each module.
+包含每个模块的综合测试套件。
 
 #### `tests/test_mcp_protocol.py`
-- MCP protocol compliance tests
-- Connection and message validation
-- Session management tests
-- Performance and load testing
+- MCP 协议合规性测试
+- 连接和消息验证
+- 会话管理测试
+- 性能和负载测试
 
 #### `tests/test_agent_behavior.py`
-- Agent conversation flow tests
-- Tool usage accuracy tests
-- Context retention validation
-- Error handling scenarios
-- Performance and edge cases
+- 智能体对话流程测试
+- 工具使用准确性测试
+- 上下文保留验证
+- 错误处理场景测试
+- 性能和边界案例测试
 
 #### `tests/test_hallucination.py`
-- Hallucination detection tests
-- Factual accuracy validation
-- Numerical and temporal consistency
-- Logical coherence checks
-- Batch evaluation tests
+- 幻觉检测测试
+- 事实准确性验证
+- 数值和时间一致性检查
+- 逻辑连贯性检查
+- 批量评估测试
 
-### data/ - Sample Datasets
+### data/ - 示例数据集
 
-Contains sample data for testing and demonstration.
+包含用于测试和演示的示例数据。
 
 #### `data/sample_questions.json`
-- Curated questions for LLM evaluation
-- Multiple categories (factual, numerical, temporal, logical)
-- Reference answers and ground truth
-- Difficulty levels and metadata
+- 用于大语言模型评估的精选问题
+- 多类别（事实类、数值类、时间类、逻辑类）
+- 参考答案和基准事实
+- 难度级别和元数据
 
 #### `data/fact_checking_dataset.csv`
-- Fact-checking dataset for training/evaluation
-- Categorized questions and responses
-- Factual correctness labels
-- Confidence scores
+- 用于训练/评估的事实核查数据集
+- 分类后的问题和响应
+- 事实正确性标签
+- 置信度分数
 
-### scripts/ - Utility Scripts
+### scripts/ - 实用脚本
 
-Contains command-line tools and utilities.
+包含命令行工具和实用程序。
 
 #### `scripts/run_evaluation.py`
-- Command-line interface for running evaluations
-- Supports multiple evaluation types
-- Configurable thresholds and parameters
-- Report generation and output formatting
+- 用于运行评估的命令行界面
+- 支持多种评估类型
+- 可配置的阈值和参数
+- 报告生成和输出格式化
 
-### examples/ - Example Implementations
+### examples/ - 示例实现
 
-Contains example code and implementations.
+包含示例代码和实现。
 
 #### `examples/mcp_server_example.py`
-- Simple MCP server implementation
-- Demonstrates MCP protocol handling
-- Session management and error handling
-- Ready-to-run example
+- 简单的 MCP 服务器实现
+- 演示 MCP 协议处理
+- 会话管理和错误处理
+- 可直接运行的示例
 
-### docs/ - Documentation
+### docs/ - 文档
 
-Contains project documentation.
+包含项目文档。
 
 #### `docs/evaluation_metrics.md`
-- Detailed explanation of evaluation metrics
-- Calculation methods and thresholds
-- Performance benchmarks
-- Implementation notes
+- 评估指标的详细说明
+- 计算方法和阈值
+- 性能基准
+- 实现说明
 
 #### `docs/project_structure.md`
-- This file: project structure documentation
+- 本文件：项目结构文档
 
-## Module Dependencies
+## 模块依赖
 
 ```
 core/mcp_client.py
-├── httpx (HTTP client)
-├── pydantic (data validation)
-└── asyncio (async operations)
+├── httpx (HTTP 客户端)
+├── pydantic (数据验证)
+└── asyncio (异步操作)
 
 core/agent_tester.py
-├── pydantic (data models)
-├── typing (type hints)
-└── logging (logging)
+├── pydantic (数据模型)
+├── typing (类型提示)
+└── logging (日志记录)
 
 core/evaluator.py
-├── sentence-transformers (semantic similarity)
-├── scikit-learn (metrics calculation)
-├── spacy (NLP processing)
-├── nltk (text processing)
-└── rouge-score (text similarity)
+├── sentence-transformers (语义相似度)
+├── scikit-learn (指标计算)
+├── spacy (自然语言处理)
+├── nltk (文本处理)
+└── rouge-score (文本相似度)
 ```
 
-## Test Organization
+## 测试组织
 
-Tests are organized by category and marked with pytest markers:
+测试按类别组织，并使用 pytest 标记进行标注：
 
-- `@pytest.mark.mcp` - MCP protocol tests
-- `@pytest.mark.agent` - Agent behavior tests  
-- `@pytest.mark.hallucination` - Hallucination detection tests
-- `@pytest.mark.integration` - Integration tests
-- `@pytest.mark.performance` - Performance tests
-- `@pytest.mark.boundary` - Boundary/edge case tests
+- `@pytest.mark.mcp` - MCP 协议测试
+- `@pytest.mark.agent` - 智能体行为测试  
+- `@pytest.mark.hallucination` - 幻觉检测测试
+- `@pytest.mark.integration` - 集成测试
+- `@pytest.mark.performance` - 性能测试
+- `@pytest.mark.boundary` - 边界/边缘案例测试
 
-## Configuration Hierarchy
+## 配置层级
 
-1. **Environment Variables** (highest priority)
-   - Loaded from `.env` file
-   - Override other configurations
+1. **环境变量**（最高优先级）
+   - 从 `.env` 文件加载
+   - 覆盖其他配置
 
-2. **YAML Configuration Files**
+2. **YAML 配置文件**
    - `config/mcp_config.yaml`
-   - Structured configuration with sections
+   - 带分区的结构化配置
 
-3. **Code Defaults** (lowest priority)
-   - Hardcoded defaults in code
-   - Used when no other configuration exists
+3. **代码默认值**（最低优先级）
+   - 代码中的硬编码默认值
+   - 无其他配置时使用
 
-## Data Flow
+## 数据流
 
-1. **Input**: Test queries, agent responses, MCP messages
-2. **Processing**: Evaluation modules apply metrics and checks
-3. **Analysis**: Results aggregation and statistical analysis
-4. **Output**: Reports, metrics, pass/fail determinations
+1. **输入**：测试查询、智能体响应、MCP 消息
+2. **处理**：评估模块应用指标和检查规则
+3. **分析**：结果聚合和统计分析
+4. **输出**：报告、指标、通过/失败判定
 
-## Extension Points
+## 扩展点
 
-The project is designed to be extensible:
+项目设计为可扩展架构：
 
-1. **New Evaluation Metrics**: Add to `core/evaluator.py`
-2. **New Test Types**: Add to appropriate test file
-3. **New Protocols**: Create new module in `core/` following MCP pattern
-4. **New Datasets**: Add to `data/` with consistent format
-5. **New Scripts**: Add to `scripts/` with CLI interface
+1. **新评估指标**：添加至 `core/evaluator.py`
+2. **新测试类型**：添加至相应的测试文件
+3. **新协议**：参照 MCP 模式在 `core/` 中创建新模块
+4. **新数据集**：按统一格式添加至 `data/`
+5. **新脚本**：添加至 `scripts/` 并实现命令行界面
 
-## Development Workflow
+## 开发工作流
 
-1. **Setup**: `pip install -e ".[dev]"`
-2. **Testing**: `pytest -v --cov=core`
-3. **Linting**: `black . && flake8`
-4. **Type Checking**: `mypy core/ tests/`
-5. **Documentation**: Update relevant `.md` files
+1. **环境搭建**：`pip install -e ".[dev]"`
+2. **测试执行**：`pytest -v --cov=core`
+3. **代码格式化**：`black . && flake8`
+4. **类型检查**：`mypy core/ tests/`
+5. **文档更新**：更新相关 `.md` 文件
 
-## Deployment
+## 部署方式
 
-The project can be used in multiple ways:
+项目支持多种使用方式：
 
-1. **Library**: Import modules in other projects
-2. **CLI Tool**: Use `scripts/run_evaluation.py`
-3. **Test Framework**: Integrate with CI/CD pipelines
-4. **Learning Tool**: Study AI testing methodologies
+1. **库引用**：在其他项目中导入模块
+2. **命令行工具**：使用 `scripts/run_evaluation.py`
+3. **测试框架**：集成至 CI/CD 流水线
+4. **学习工具**：研究 AI 测试方法论
 
-## Version Compatibility
+## 版本兼容性
 
 - Python 3.8+
-- Tested on macOS, Linux, Windows (WSL)
-- Cross-platform dependencies
-- Regular updates for dependency compatibility
+- 已在 macOS、Linux、Windows (WSL) 系统测试
+- 跨平台依赖项
+- 定期更新以保证依赖项兼容性
 
 ---
 
-*Last Updated: January 2024*  
-*Version: 1.0.0*  
-*Maintainer: AI Testing Study Team*
+*最后更新时间：2024年1月*  
+*版本：1.0.0*  
+*维护者：AI 测试研究团队*

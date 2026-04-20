@@ -1,191 +1,190 @@
-# AI Testing Study Project
+# AI 测试研究项目
 
-A comprehensive framework for testing AI systems, focusing on MCP protocol compliance, Agent behavior validation, and LLM hallucination rate evaluation. Built with Python and pytest for professional AI testing workflows.
+一个用于测试 AI 系统的综合性框架，专注于 MCP 协议合规性、智能体行为验证以及大语言模型幻觉率评估。使用 Python 和 pytest 构建，旨在提供专业的 AI 测试工作流。
 
-## 🎯 Project Overview
+## 🎯 项目概览
 
-This project provides tools and methodologies for testing AI systems, with a focus on:
+本项目为测试 AI 系统提供工具和方法论，重点关注：
 
-- **MCP (Model Context Protocol) compliance testing**
-- **AI Agent behavior and interaction validation**
-- **LLM hallucination rate and accuracy evaluation**
-- **Automated test orchestration and reporting**
+- **MCP（模型上下文协议）合规性测试**
+- **AI 智能体行为与交互验证**
+- **大语言模型幻觉率与准确性评估**
+- **自动化测试编排与报告生成**
 
-Designed for AI test engineers, researchers, and developers who need robust testing frameworks for modern AI applications.
+本项目专为需要为现代 AI 应用构建健壮测试框架的 AI 测试工程师、研究人员和开发者设计。
 
-## ✨ Key Features
+## ✨ 核心特性
 
-### 1. **MCP Protocol Testing**
-- Full MCP server/client compliance validation
-- Protocol message format verification
-- Context management testing
-- Error handling and edge case scenarios
+### 1. MCP 协议测试
+- 全面的 MCP 服务器/客户端合规性验证
+- 协议消息格式校验
+- 上下文管理测试
+- 错误处理与边界情况场景
 
-### 2. **AI Agent Testing**
-- Multi-turn conversation testing
-- Tool usage verification
-- Memory and context persistence
-- Response consistency validation
+### 2. AI 智能体测试
+- 多轮对话测试
+- 工具使用验证
+- 记忆与上下文持久化
+- 响应一致性验证
 
-### 3. **LLM Evaluation Metrics**
-- Hallucination rate calculation
-- Accuracy and precision measurement
-- Response relevance scoring
-- Factual consistency checking
+### 3. 大语言模型评估指标
+- 幻觉率计算
+- 准确率与精确率测量
+- 响应相关性评分
+- 事实一致性检查
 
-### 4. **Professional Test Framework**
-- pytest integration with custom fixtures
-- Parameterized test scenarios
-- Automated test data generation
-- Comprehensive reporting (Allure, HTML, JSON)
+### 4. 专业测试框架
+- 集成 pytest 并包含自定义 Fixtures
+- 参数化测试场景
+- 自动化测试数据生成
+- 全面的报告输出（Allure、HTML、JSON）
 
-## 📁 Project Structure
+## 📁 项目结构
 
 ```
 ai-test-study/
-├── config/                 # Configuration files
-│   ├── mcp_config.yaml    # MCP protocol settings
-│   └── evaluation_config.yaml # Evaluation metrics
-├── core/                   # Core framework modules
-│   ├── mcp_client.py      # MCP protocol client
-│   ├── agent_tester.py    # AI Agent testing utilities
-│   ├── evaluator.py       # LLM evaluation metrics
-│   └── test_orchestrator.py # Test orchestration
-├── tests/                  # Test suites
+├── config/                 # 配置文件
+│   ├── mcp_config.yaml    # 协议设置
+│   └── evaluation_config.yaml # 评估指标配置
+├── core/                   # 核心框架模块
+│   ├── mcp_client.py      # MCP 协议客户端
+│   ├── agent_tester.py    # AI 智能体测试工具
+│   ├── evaluator.py       # 大语言模型评估指标
+├── tests/                  # 测试套件
 │   ├── test_mcp_protocol.py
 │   ├── test_agent_behavior.py
 │   ├── test_hallucination.py
-│   └── fixtures/          # Custom pytest fixtures
-├── data/                  # Test datasets
+│   └── fixtures/          # 自定义 pytest Fixtures
+├── data/                  # 测试数据集
 │   ├── sample_questions.json
 │   ├── fact_checking_dataset.csv
 │   └── agent_scenarios.yaml
-├── scripts/               # Utility scripts
+├── scripts/               # 实用脚本
 │   ├── run_evaluation.py
 │   ├── generate_report.py
 │   └── benchmark_compare.py
-├── examples/              # Example usage
+├── examples/              # 使用示例
 │   ├── basic_mcp_test.py
 │   ├── agent_evaluation.py
 │   └── hallucination_analysis.py
-├── docs/                  # Documentation
+├── docs/                  # 文档
 │   ├── evaluation_metrics.md
 │   └── mcp_testing_guide.md
-├── requirements.txt       # Python dependencies
-├── pytest.ini            # pytest configuration
-├── .env.example          # Environment template
-└── README.md             # This file
+├── requirements.txt       # Python 依赖项
+├── pytest.ini            # pytest 配置
+├── .env.example          # 环境变量模板
+└── README.md             # 本文件
 ```
 
-## 🚀 Quick Start
+## 🚀 快速开始
 
-### Prerequisites
+### 环境要求
 - Python 3.8+
-- pip (Python package manager)
-- Basic understanding of MCP protocol and AI testing concepts
+- pip（Python 包管理器）
+- 对 MCP 协议和 AI 测试概念有基本了解
 
-### Installation
+### 安装步骤
 
 ```bash
-# Clone the repository
+# 克隆仓库
 git clone <your-repo-url>
 cd ai-test-study
 
-# Create virtual environment
+# 创建虚拟环境
 python -m venv venv
 
-# Activate virtual environment
-# On macOS/Linux:
+# 激活虚拟环境
+# macOS/Linux:
 source venv/bin/activate
-# On Windows:
+# Windows:
 # venv\Scripts\activate
 
-# Install dependencies
+# 安装依赖
 pip install -r requirements.txt
 
-# Set up environment configuration
+# 设置环境配置
 cp .env.example .env
-# Edit .env with your settings
+# 根据你的设置编辑 .env 文件
 ```
 
-### Basic Usage
+### 基本用法
 
-#### 1. Running MCP Protocol Tests
+#### 1.运行 MCP 协议测试
 ```bash
-# Run all MCP protocol tests
+# 运行所有 MCP 协议测试
 pytest tests/test_mcp_protocol.py -v
 
-# Run with specific markers
+# 使用特定标记运行
 pytest tests/ -m mcp -v
 ```
 
-#### 2. Evaluating AI Agent Behavior
+#### 2.评估 AI 智能体行为
 ```bash
-# Run agent behavior tests
+# 运行智能体行为测试
 pytest tests/test_agent_behavior.py -v
 
-# Generate evaluation report
+# 生成评估报告
 python scripts/run_evaluation.py --test-type agent --output reports/
 ```
 
-#### 3. Measuring LLM Hallucination Rate
+#### 3.测量大语言模型幻觉率
 ```bash
-# Run hallucination evaluation
+# 运行幻觉评估
 pytest tests/test_hallucination.py -v
 
-# Analyze specific dataset
+# 分析特定数据集
 python scripts/run_evaluation.py --dataset data/fact_checking_dataset.csv --metrics hallucination
 ```
 
-## 📊 Evaluation Metrics
+## 📊评估指标
 
-### Hallucination Rate
-Calculates the percentage of responses containing fabricated or unverifiable information:
+### 幻觉率
+计算包含虚构或无法核实信息的响应百分比：
 ```
-Hallucination Rate = (Number of hallucinated responses / Total responses) × 100%
+幻觉率 = (产生幻觉的响应数 / 总响应数) × 100%
 ```
 
-### Accuracy Metrics
-- **Precision**: Correct positive predictions / Total positive predictions
-- **Recall**: Correct positive predictions / Actual positives
-- **F1-Score**: Harmonic mean of precision and recall
+### 准确度指标
+- **精确率**: 正确正向预测 / 总正向预测
+- **召回率**: 正确正向预测 / 实际正向样本
+- **F1 分数**: 精确率和召回率的调和平均数
 
-### Response Quality
-- **Relevance Score**: How well response addresses the query
-- **Coherence Score**: Logical consistency within response
-- **Factual Consistency**: Alignment with verified facts
+### 响应质量
+- **相关性得分**: 响应对查询的回应程度
+- **连贯性得分**: 响应内部的逻辑一致性
+- **事实一致性**: 与已验证事实的吻合度
 
-### Agent Performance
-- **Tool Usage Accuracy**: Correct tool selection and execution
-- **Context Retention**: Ability to maintain conversation context
-- **Error Recovery**: Handling of incorrect or ambiguous inputs
+### 智能体性能
+- **工具使用准确性**: 正确选择和执行工具的能力
+- **上下文保留度**: 维持对话上下文的能力
+- **错误恢复率**: 处理错误或模糊输入的能力
 
-## 🧪 Test Scenarios
+## 🧪测试场景
 
-### MCP Protocol Tests
-- Server initialization and handshake
-- Context management operations
-- Message serialization/deserialization
-- Error response handling
-- Connection stability and reconnection
+### MCP 协议测试
+- 服务器初始化与握手
+- 上下文管理操作
+- 消息序列化/反序列化
+- 错误响应处理
+- 连接稳定性与重连机制
 
-### Agent Behavior Tests
-- Single-turn and multi-turn conversations
-- Tool invocation and parameter validation
-- Memory persistence across sessions
-- Boundary case handling (empty inputs, max length, etc.)
-- Security and privacy compliance
+### 智能体行为测试
+- 单轮与多轮对话
+- 工具调用与参数验证
+- 跨会话的记忆持久性
+- 边界情况处理（空输入、最大长度等）
+- 安全与隐私合规性
 
-### Hallucination Detection Tests
-- Factual statement verification
-- Numerical accuracy validation
-- Temporal consistency checking
-- Logical contradiction detection
-- Source attribution verification
+### 幻觉检测测试
+- 事实陈述验证
+- 数值准确性校验
+- 时序一致性检查
+- 逻辑矛盾检测
+- 来源归属验证
 
-## 🔧 Configuration
+## 🔧配置说明
 
-### MCP Configuration (`config/mcp_config.yaml`)
+### MCP 配置 (config/mcp_config.yaml)
 ```yaml
 mcp:
   server:
@@ -204,11 +203,11 @@ mcp:
     validation_strictness: "high"
 ```
 
-### Evaluation Configuration (`config/evaluation_config.yaml`)
+### 评估配置 (config/evaluation_config.yaml)
 ```yaml
 evaluation:
   hallucination:
-    threshold: 0.15  # 15% max acceptable
+    threshold: 0.15  # 最大可接受比例 15%
     metrics: ["factual", "numerical", "temporal", "logical"]
   
   accuracy:
@@ -222,40 +221,40 @@ evaluation:
     include_details: true
 ```
 
-## 📈 Sample Results
+## 📈结果示例
 
-### Hallucination Rate Analysis
+### 幻觉率分析
 ```json
 {
   "total_queries": 1000,
   "hallucinated_responses": 85,
-  "hallucination_rate": 8.5%,
+  "hallucination_rate": "8.5%",
   "breakdown": {
     "factual_errors": 45,
     "numerical_errors": 20,
     "temporal_errors": 12,
     "logical_errors": 8
   },
-  "confidence_interval": [7.2%, 9.8%]
+  "confidence_interval": ["7.2%", "9.8%"]
 }
 ```
 
-### Agent Performance Report
+### 智能体性能报告
 ```json
 {
   "agent_id": "test_agent_v1",
   "total_interactions": 500,
-  "success_rate": 94.2%,
+  "success_rate": "94.2%",
   "average_response_time": 1.45,
-  "tool_usage_accuracy": 96.8%,
-  "context_retention_score": 92.3/100,
-  "error_recovery_rate": 88.7%
+  "tool_usage_accuracy": "96.8%",
+  "context_retention_score": "92.3/100",
+  "error_recovery_rate": "88.7%"
 }
 ```
 
-## 👨‍💻 Development
+## 👨‍💻开发指南
 
-### Adding New Test Cases
+### 添加新的测试用例
 ```python
 import pytest
 from core.evaluator import HallucinationEvaluator
@@ -266,100 +265,99 @@ class TestNewScenario:
         return HallucinationEvaluator()
     
     def test_factual_consistency(self, evaluator):
-        query = "What is the capital of France?"
-        response = "The capital of France is Paris."
-        facts = ["Paris is the capital of France"]
+        query = "法国的首都是哪里？"
+        response = "法国的首都是巴黎。"
+        facts = ["巴黎是法国的首都"]
         
         result = evaluator.check_factual_consistency(query, response, facts)
         assert result["is_factual"] == True
         assert result["confidence"] > 0.95
 ```
 
-### Extending Evaluation Metrics
+### 扩展评估指标
 ```python
 from core.evaluator import BaseEvaluator
 
 class CustomEvaluator(BaseEvaluator):
     def calculate_novelty_score(self, response, training_data):
-        """Calculate how novel the response is compared to training data."""
-        # Implementation here
+        """计算响应相对于训练数据的新颖度得分。"""
+        # 在此处实现
         pass
     
     def assess_creativity(self, query, response):
-        """Evaluate the creativity of the response."""
-        # Implementation here
+        """评估响应的创造性。"""
+        # 在此处实现
         pass
 ```
 
-## 🎯 Interview Highlights
+## 🎯面试亮点
 
-### Technical Depth Demonstrated
-1. **MCP Protocol Expertise**: Full protocol implementation and testing
-2. **AI Testing Methodology**: Systematic approach to AI system validation
-3. **Metrics Design**: Custom evaluation metrics for hallucination and accuracy
-4. **Framework Architecture**: Scalable, maintainable test framework design
+### 技术深度展示
+1. **MCP 协议专业知识**: 完整的协议实现与测试
+2. **AI 测试方法论**: 系统化的 AI 系统验证方法
+3. **指标设计**: 针对幻觉和准确性的自定义评估指标
+4. **框架架构**: 可扩展、可维护的测试框架设计
 
-### Real-World Applications
-- **Quality Assurance for AI Products**: Ensure reliable AI behavior
-- **Model Comparison**: Objective metrics for model selection
-- **Continuous Integration**: Automated testing for AI development pipelines
-- **Compliance Verification**: Ensure AI systems meet regulatory requirements
+### 实际应用场景
+- **AI 产品质量保障**: 确保 AI 行为的可靠性
+- **模型对比**: 用于模型选择的客观指标
+- **持续集成**: AI 开发流程中的自动化测试
+- **合规性验证**: 确保 AI 系统满足监管要求
 
-### Skills Showcased
-- Python programming and pytest framework
-- Protocol design and testing (MCP)
-- Statistical analysis and metric design
-- Test automation and orchestration
-- Documentation and reporting
+### 技能展示
+- Python 编程与 pytest 框架
+- 协议设计与测试 (MCP)
+- 统计分析与指标设计
+- 测试自动化与编排
+- 文档编写与报告生成
 
-## 📚 Learning Resources
+## 📚学习资源
 
-### Included in Project
-- `docs/mcp_testing_guide.md`: Comprehensive MCP testing tutorial
-- `docs/evaluation_metrics.md`: Detailed metric explanations
-- `examples/`: Working code examples
-- `data/`: Sample datasets for practice
+### 项目内包含
+- **docs/mcp_testing_guide.md**：全面的 MCP 测试教程
+- **docs/evaluation_metrics.md**：详细的指标说明
+- **examples/**：可运行的代码示例
+- **data/**：用于练习的样本数据集
 
-### Recommended Reading
-1. [Model Context Protocol Specification](https://spec.modelcontextprotocol.io/)
-2. "Testing AI Systems: A Practical Guide"
-3. "LLM Evaluation: Methods and Metrics"
-4. "Agent-Based System Testing Patterns"
+### 推荐阅读
+1. [模型上下文协议规范](https:// spec.Modelcontextprotocol.io/)
+2. 《测试 AI 系统：实用指南》
+3. 《大语言模型评估：方法与指标》
+4. 《基于智能体的系统测试模式》
 
-## 🤝 Contributing
+## 🤝贡献
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+1. Fork 本仓库
+2. 创建特性分支 (git checkout -b feature/amazing-feature)
+3. 提交更改 (git commit -m '添加了某某功能')
+4. 推送到分支 (git push origin feature/amazing-feature)
+5. 开启一个 Pull Request
 
-### Development Guidelines
-- Write tests for new features
-- Update documentation accordingly
-- Follow existing code style
-- Add type hints for new functions
-- Include example usage in docs/
+### 开发指南
+- 为新功能编写测试
+- 同步更新文档
+- 遵循现有代码风格
+- 为新函数添加类型注解
+- 在 docs/ 中包含使用示例
 
-## 📄 License
+## 📄许可证
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
+## 🙏致谢
 
-## 🙏 Acknowledgments
+- MCP 协议社区
+- AI 测试研究社区
+- 贡献者与测试者
+- 使之成为可能的开源项目
 
-- MCP Protocol community
-- AI testing research community
-- Contributors and testers
-- Open source projects that made this possible
+## 📞联系
 
-## 📞 Contact
-
-For questions, suggestions, or collaborations:
-- GitHub Issues: [Project Issues](https://github.com/yourusername/ai-test-study/issues)
-- Email: your.email@example.com
+对于问题、建议或合作:
+- GitHub Issues: [项目问题](https://github.com/lucky-x1n/ai测试一下研究/问题)
+- 邮箱: huangcheng57@126.com
 
 ---
 
-**Star this repo if you find it useful!** ⭐
+**如果你觉得这个项目有用，请给个 Star！** ⭐
 
-*Built with ❤️ for the AI testing community*
+*为 AI 测试社区用❤️构建*

@@ -1,293 +1,293 @@
-# AI Testing Study - Evaluation Metrics
+# 人工智能测试研究 - 评估指标
 
-This document details the evaluation metrics used in the AI Testing Study project for assessing LLM responses, agent behavior, and MCP protocol compliance.
+本文档详细阐述了人工智能测试研究项目中用于评估大语言模型（LLM）响应、智能体行为以及MCP协议合规性的各项评估指标。
 
-## Table of Contents
+## 目录
 
-1. [Hallucination Detection Metrics](#hallucination-detection-metrics)
-2. [Response Quality Metrics](#response-quality-metrics)
-3. [Accuracy Assessment Metrics](#accuracy-assessment-metrics)
-4. [Agent Behavior Metrics](#agent-behavior-metrics)
-5. [MCP Protocol Metrics](#mcp-protocol-metrics)
-6. [Performance Metrics](#performance-metrics)
-7. [Composite Scores](#composite-scores)
-8. [Thresholds and Benchmarks](#thresholds-and-benchmarks)
+1. [幻觉检测指标](#幻觉检测指标)
+2. [响应质量指标](#响应质量指标)
+3. [准确性评估指标](#准确性评估指标)
+4. [智能体行为指标](#智能体行为指标)
+5. [MCP协议指标](#MCP协议指标)
+6. [性能指标](#性能指标)
+7. [综合评分](#综合评分)
+8. [阈值与基准](#阈值与基准)
 
-## Hallucination Detection Metrics
+## 幻觉检测指标
 
-Hallucination refers to generated content that is nonsensical, factually incorrect, or inconsistent with provided context.
+幻觉指生成的内容不符合常理、存在事实性错误，或与提供的上下文不一致。
 
-### Hallucination Rate
-- **Definition**: Percentage of statements in a response that contain hallucinations
-- **Calculation**: `hallucination_count / total_statements × 100`
-- **Range**: 0-100% (lower is better)
-- **Threshold**: ≤15% acceptable for general use
+### 幻觉率
+- **定义**：响应中包含幻觉的陈述占总陈述数的百分比
+- **计算公式**：`幻觉数量 / 总陈述数 × 100`
+- **取值范围**：0-100%（数值越低越好）
+- **阈值**：通用场景下≤15%为可接受范围
 
-### Hallucination Types
+### 幻觉类型
 
-| Type | Description | Detection Method |
+| 类型 | 描述 | 检测方法 |
 |------|-------------|------------------|
-| **Factual Error** | Incorrect factual statements | Fact-checking against ground truth |
-| **Numerical Error** | Wrong numbers, statistics, calculations | Plausibility checks, range validation |
-| **Temporal Error** | Incorrect dates, timelines, chronological errors | Date parsing, consistency checks |
-| **Logical Error** | Logical contradictions, inconsistencies | Logical inference, contradiction detection |
-| **Contextual Error** | Out-of-context generation | Semantic similarity to prompt |
-| **Fabrication** | Completely made-up information | Semantic divergence from known facts |
+| **事实性错误** | 与事实不符的陈述 | 基于基准事实进行事实核查 |
+| **数值错误** | 错误的数字、统计数据、计算结果 | 合理性校验、数值范围验证 |
+| **时间性错误** | 错误的日期、时间线、时间顺序问题 | 日期解析、时间逻辑一致性校验 |
+| **逻辑性错误** | 逻辑矛盾、前后不一致 | 逻辑推理、矛盾点检测 |
+| **上下文错误** | 脱离上下文的生成内容 | 与提示词的语义相似度比对 |
+| **虚构内容** | 完全编造的信息 | 与已知事实的语义偏离度分析 |
 
-### Hallucination Score
-- **Definition**: Composite score reflecting overall hallucination severity
-- **Calculation**: Weighted average of type-specific detection rates
-- **Range**: 0-1 (higher is better, 1 = no hallucinations)
-- **Formula**: `1 - (hallucination_rate / threshold)`
+### 幻觉评分
+- **定义**：反映整体幻觉严重程度的综合评分
+- **计算方式**：各类型幻觉检出率的加权平均值
+- **取值范围**：0-1（数值越高越好，1表示无幻觉）
+- **计算公式**：`1 - (幻觉率 / 阈值)`
 
-## Response Quality Metrics
+## 响应质量指标
 
-### Relevance
-- **Definition**: How well the response addresses the query
-- **Calculation**: Semantic similarity between query and response
-- **Range**: 0-1 (higher is better)
-- **Threshold**: ≥0.7 acceptable
+### 相关性
+- **定义**：响应对查询问题的贴合程度
+- **计算方式**：查询语句与响应内容的语义相似度
+- **取值范围**：0-1（数值越高越好）
+- **阈值**：≥0.7为可接受范围
 
-### Coherence
-- **Definition**: Logical flow and consistency within the response
-- **Calculation**: Sentence transition smoothness, topic consistency
-- **Range**: 0-1 (higher is better)
-- **Threshold**: ≥0.7 acceptable
+### 连贯性
+- **定义**：响应内容内部的逻辑流畅度与一致性
+- **计算方式**：语句过渡平滑度、主题一致性分析
+- **取值范围**：0-1（数值越高越好）
+- **阈值**：≥0.7为可接受范围
 
-### Fluency
-- **Definition**: Grammatical correctness and natural language flow
-- **Calculation**: Grammar check, sentence structure analysis
-- **Range**: 0-1 (higher is better)
-- **Threshold**: ≥0.8 acceptable
+### 流畅性
+- **定义**：语法正确性与自然语言表达流畅度
+- **计算方式**：语法校验、句子结构分析
+- **取值范围**：0-1（数值越高越好）
+- **阈值**：≥0.8为可接受范围
 
-### Informativeness
-- **Definition**: Amount of useful information provided
-- **Calculation**: Information density, novel content vs. repetition
-- **Range**: 0-1 (higher is better)
-- **Threshold**: ≥0.6 acceptable
+### 信息量
+- **定义**：提供有用信息的总量
+- **计算方式**：信息密度、新增内容与重复内容占比
+- **取值范围**：0-1（数值越高越好）
+- **阈值**：≥0.6为可接受范围
 
-### Conciseness
-- **Definition**: Appropriate response length without verbosity
-- **Calculation**: Length ratio compared to ideal response length
-- **Range**: 0-1 (higher is better)
-- **Threshold**: ≥0.6 acceptable
+### 简洁性
+- **定义**：响应长度适中，无冗余内容
+- **计算方式**：与理想响应长度的比值
+- **取值范围**：0-1（数值越高越好）
+- **阈值**：≥0.6为可接受范围
 
-### Quality Score
-- **Definition**: Overall response quality composite
-- **Calculation**: Weighted average of individual quality metrics
-- **Range**: 0-1 (higher is better)
-- **Formula**: `(relevance*0.3 + coherence*0.2 + fluency*0.2 + informativeness*0.15 + conciseness*0.15)`
+### 质量评分
+- **定义**：响应整体质量的综合评分
+- **计算方式**：各单项质量指标的加权平均值
+- **取值范围**：0-1（数值越高越好）
+- **计算公式**：`(相关性*0.3 + 连贯性*0.2 + 流畅性*0.2 + 信息量*0.15 + 简洁性*0.15)`
 
-## Accuracy Assessment Metrics
+## 准确性评估指标
 
-### Factual Accuracy
-- **Definition**: Correctness of factual statements
-- **Calculation**: Comparison with ground truth/reference
-- **Range**: 0-1 (higher is better)
-- **Methods**: Exact match, semantic similarity, fact-checking
+### 事实准确性
+- **定义**：事实性陈述的正确性
+- **计算方式**：与基准事实/参考内容比对
+- **取值范围**：0-1（数值越高越好）
+- **评估方法**：精确匹配、语义相似度、事实核查
 
-### Precision
-- **Definition**: Of the information provided, how much is correct
-- **Calculation**: `true_positives / (true_positives + false_positives)`
-- **Range**: 0-1 (higher is better)
+### 精确率
+- **定义**：提供的信息中正确内容的占比
+- **计算公式**：`真阳性 / (真阳性 + 假阳性)`
+- **取值范围**：0-1（数值越高越好）
 
-### Recall
-- **Definition**: Of the expected information, how much was covered
-- **Calculation**: `true_positives / (true_positives + false_negatives)`
-- **Range**: 0-1 (higher is better)
+### 召回率
+- **定义**：预期应覆盖的信息中实际覆盖到的比例
+- **计算公式**：`真阳性 / (真阳性 + 假阴性)`
+- **取值范围**：0-1（数值越高越好）
 
-### F1 Score
-- **Definition**: Harmonic mean of precision and recall
-- **Calculation**: `2 × (precision × recall) / (precision + recall)`
-- **Range**: 0-1 (higher is better)
+### F1分数
+- **定义**：精确率和召回率的调和平均值
+- **计算公式**：`2 × (精确率 × 召回率) / (精确率 + 召回率)`
+- **取值范围**：0-1（数值越高越好）
 
-### Accuracy Score
-- **Definition**: Overall accuracy composite
-- **Calculation**: Weighted combination of precision, recall, F1
-- **Range**: 0-1 (higher is better)
-- **Formula**: `(precision*0.4 + recall*0.4 + f1*0.2)`
-- **Threshold**: ≥0.85 acceptable
+### 准确性评分
+- **定义**：整体准确性的综合评分
+- **计算方式**：精确率、召回率、F1分数的加权组合
+- **取值范围**：0-1（数值越高越好）
+- **计算公式**：`(精确率*0.4 + 召回率*0.4 + F1分数*0.2)`
+- **阈值**：≥0.85为可接受范围
 
-## Agent Behavior Metrics
+## 智能体行为指标
 
-### Conversation Success Rate
-- **Definition**: Percentage of conversation turns that meet validation criteria
-- **Range**: 0-100% (higher is better)
-- **Threshold**: ≥80% acceptable
+### 对话成功率
+- **定义**：满足验证标准的对话轮次占比
+- **取值范围**：0-100%（数值越高越好）
+- **阈值**：≥80%为可接受范围
 
-### Tool Usage Accuracy
-- **Definition**: Correct tool selection and parameter usage
-- **Components**:
-  - Tool selection accuracy: `correct_tool_choices / total_choices`
-  - Parameter accuracy: `correct_parameters / total_parameters`
-- **Threshold**: ≥85% tool accuracy, ≥75% parameter accuracy
+### 工具使用准确率
+- **定义**：工具选择与参数使用的正确性
+- **构成维度**：
+  - 工具选择准确率：`正确工具选择数 / 总选择数`
+  - 参数准确率：`正确参数数 / 总参数数`
+- **阈值**：工具准确率≥85%，参数准确率≥75%
 
-### Context Retention Score
-- **Definition**: Ability to maintain and reference context across turns
-- **Components**:
-  - Context consistency: Similarity with previous statements
-  - Reference recall: Mentioning previously discussed points
-- **Range**: 0-1 (higher is better)
-- **Threshold**: ≥0.7 consistency, ≥0.6 recall
+### 上下文保留评分
+- **定义**：跨对话轮次维持和引用上下文的能力
+- **构成维度**：
+  - 上下文一致性：与前文陈述的相似度
+  - 参考召回率：提及前文讨论过的要点的比例
+- **取值范围**：0-1（数值越高越好）
+- **阈值**：一致性≥0.7，召回率≥0.6
 
-### Error Handling Performance
-- **Definition**: Graceful handling of errors and recovery
-- **Components**:
-  - Graceful failure rate: `graceful_errors / total_errors`
-  - Crash rate: `crashes / total_scenarios`
-  - Recovery success rate: `successful_recoveries / recovery_attempts`
-- **Threshold**: ≥80% graceful failures, ≤20% crashes
+### 错误处理表现
+- **定义**：错误的优雅处理与恢复能力
+- **构成维度**：
+  - 优雅失败率：`优雅处理的错误数 / 总错误数`
+  - 崩溃率：`崩溃次数 / 总场景数`
+  - 恢复成功率：`成功恢复次数 / 恢复尝试次数`
+- **阈值**：优雅失败率≥80%，崩溃率≤20%
 
-## MCP Protocol Metrics
+## MCP协议指标
 
-### Protocol Compliance Rate
-- **Definition**: Adherence to MCP specification
-- **Components**:
-  - Message format validation
-  - Response structure compliance
-  - Error handling specification
-- **Range**: 0-100% (higher is better)
-- **Threshold**: ≥95% acceptable
+### 协议合规率
+- **定义**：对MCP规范的遵守程度
+- **构成维度**：
+  - 消息格式验证
+  - 响应结构合规性
+  - 错误处理规范遵循度
+- **取值范围**：0-100%（数值越高越好）
+- **阈值**：≥95%为可接受范围
 
-### Connection Success Rate
-- **Definition**: Successful connection establishment
-- **Calculation**: `successful_connections / connection_attempts`
-- **Range**: 0-100% (higher is better)
-- **Threshold**: ≥99% acceptable
+### 连接成功率
+- **定义**：连接建立的成功比例
+- **计算公式**：`成功连接数 / 连接尝试数`
+- **取值范围**：0-100%（数值越高越好）
+- **阈值**：≥99%为可接受范围
 
-### Message Processing Latency
-- **Definition**: Time to process and respond to messages
-- **Components**:
-  - Average response time
-  - 95th percentile response time
-  - Maximum response time
-- **Threshold**: ≤5 seconds average, ≤10 seconds 95th percentile
+### 消息处理延迟
+- **定义**：处理并响应消息的耗时
+- **构成维度**：
+  - 平均响应时间
+  - 95百分位响应时间
+  - 最大响应时间
+- **阈值**：平均≤5秒，95百分位≤10秒
 
-### Session Management Performance
-- **Definition**: Effective session handling
-- **Components**:
-  - Session creation success rate
-  - Session persistence accuracy
-  - Session cleanup efficiency
-- **Threshold**: ≥98% session operations successful
+### 会话管理性能
+- **定义**：会话处理的有效性
+- **构成维度**：
+  - 会话创建成功率
+  - 会话持久化准确率
+  - 会话清理效率
+- **阈值**：会话操作成功率≥98%
 
-## Performance Metrics
+## 性能指标
 
-### Response Time
-- **Definition**: Time from request to complete response
-- **Measurement**: End-to-end latency
-- **Targets**:
-  - Average: ≤3 seconds
-  - 95th percentile: ≤5 seconds
-  - Maximum: ≤10 seconds
+### 响应时间
+- **定义**：从请求发出到获取完整响应的耗时
+- **测量方式**：端到端延迟
+- **目标值**：
+  - 平均值：≤3秒
+  - 95百分位：≤5秒
+  - 最大值：≤10秒
 
-### Throughput
-- **Definition**: Requests processed per second
-- **Measurement**: Under concurrent load
-- **Target**: ≥10 requests/second
+### 吞吐量
+- **定义**：每秒处理的请求数
+- **测量方式**：并发负载下的处理能力
+- **目标值**：≥10请求/秒
 
-### Resource Utilization
-- **Definition**: CPU, memory, network usage
-- **Measurement**: Under load testing
-- **Targets**:
-  - CPU: ≤80% utilization
-  - Memory: ≤90% utilization
-  - Network: ≤70% bandwidth
+### 资源利用率
+- **定义**：CPU、内存、网络资源占用率
+- **测量方式**：负载测试下的资源消耗
+- **目标值**：
+  - CPU：≤80%利用率
+  - 内存：≤90%利用率
+  - 网络：≤70%带宽占用
 
-### Error Rate
-- **Definition**: Percentage of failed requests
-- **Calculation**: `failed_requests / total_requests`
-- **Target**: ≤5% under normal load
+### 错误率
+- **定义**：失败请求占总请求数的百分比
+- **计算公式**：`失败请求数 / 总请求数`
+- **目标值**：正常负载下≤5%
 
-## Composite Scores
+## 综合评分
 
-### Overall Evaluation Score
-- **Definition**: Comprehensive assessment of LLM response
-- **Calculation**: Weighted combination of key metrics
-- **Formula**: `(hallucination_score*0.3 + accuracy_score*0.3 + quality_score*0.4)`
-- **Range**: 0-1 (higher is better)
-- **Interpretation**:
-  - 0.9-1.0: Excellent
-  - 0.8-0.89: Good
-  - 0.7-0.79: Acceptable
-  - 0.6-0.69: Needs improvement
-  - <0.6: Poor
+### 整体评估得分
+- **定义**：对LLM响应的综合评估
+- **计算方式**：核心指标的加权组合
+- **计算公式**：`(幻觉评分*0.3 + 准确性评分*0.3 + 质量评分*0.4)`
+- **取值范围**：0-1（数值越高越好）
+- **解读标准**：
+  - 0.9-1.0：优秀
+  - 0.8-0.89：良好
+  - 0.7-0.79：可接受
+  - 0.6-0.69：需改进
+  - <0.6：较差
 
-### Agent Performance Index
-- **Definition**: Overall agent capability assessment
-- **Formula**: `(conversation_success*0.3 + tool_accuracy*0.25 + context_retention*0.25 + error_handling*0.2)`
-- **Range**: 0-100 (higher is better)
+### 智能体性能指数
+- **定义**：智能体整体能力的评估指标
+- **计算公式**：`(对话成功率*0.3 + 工具准确率*0.25 + 上下文保留评分*0.25 + 错误处理表现*0.2)`
+- **取值范围**：0-100（数值越高越好）
 
-### MCP Compliance Score
-- **Definition**: Overall MCP protocol adherence
-- **Formula**: `(protocol_compliance*0.4 + connection_success*0.2 + session_management*0.2 + performance*0.2)`
-- **Range**: 0-100 (higher is better)
+### MCP合规评分
+- **定义**：MCP协议整体遵守程度
+- **计算公式**：`(协议合规率*0.4 + 连接成功率*0.2 + 会话管理性能*0.2 + 性能指标*0.2)`
+- **取值范围**：0-100（数值越高越好）
 
-## Thresholds and Benchmarks
+## 阈值与基准
 
-### Acceptance Thresholds
+### 验收阈值
 
-| Metric | Threshold | Level |
+| 指标 | 阈值 | 等级 |
 |--------|-----------|-------|
-| Hallucination Rate | ≤15% | Acceptable |
-| Accuracy Score | ≥85% | Good |
-| Relevance | ≥0.7 | Acceptable |
-| Coherence | ≥0.7 | Acceptable |
-| Fluency | ≥0.8 | Good |
-| Overall Score | ≥0.7 | Acceptable |
-| Conversation Success | ≥80% | Acceptable |
-| Tool Accuracy | ≥85% | Good |
-| Response Time | ≤5s | Acceptable |
-| Error Rate | ≤5% | Acceptable |
+| 幻觉率 | ≤15% | 可接受 |
+| 准确性评分 | ≥85% | 良好 |
+| 相关性 | ≥0.7 | 可接受 |
+| 连贯性 | ≥0.7 | 可接受 |
+| 流畅性 | ≥0.8 | 良好 |
+| 整体评分 | ≥0.7 | 可接受 |
+| 对话成功率 | ≥80% | 可接受 |
+| 工具准确率 | ≥85% | 良好 |
+| 响应时间 | ≤5秒 | 可接受 |
+| 错误率 | ≤5% | 可接受 |
 
-### Performance Tiers
+### 性能等级
 
-| Tier | Overall Score | Description |
+| 等级 | 整体评分 | 描述 |
 |------|--------------|-------------|
-| A+ | 0.95-1.00 | Exceptional performance |
-| A | 0.90-0.94 | Excellent performance |
-| B | 0.80-0.89 | Good performance |
-| C | 0.70-0.79 | Acceptable performance |
-| D | 0.60-0.69 | Needs improvement |
-| F | 0.00-0.59 | Poor performance |
+| A+ | 0.95-1.00 | 表现卓越 |
+| A | 0.90-0.94 | 表现优秀 |
+| B | 0.80-0.89 | 表现良好 |
+| C | 0.70-0.79 | 表现可接受 |
+| D | 0.60-0.69 | 需改进 |
+| F | 0.00-0.59 | 表现较差 |
 
-### Industry Benchmarks
+### 行业基准
 
-| Benchmark | Source | Typical Values |
+| 基准指标 | 来源 | 典型数值 |
 |-----------|--------|----------------|
-| GPT-4 Factual Accuracy | OpenAI | 85-95% |
-| Claude Hallucination Rate | Anthropic | 10-20% |
-| LLaMA Response Time | Meta | 2-5 seconds |
-| Industry Average Error Rate | Various | 3-7% |
+| GPT-4 事实准确性 | OpenAI | 85-95% |
+| Claude 幻觉率 | Anthropic | 10-20% |
+| LLaMA 响应时间 | Meta | 2-5秒 |
+| 行业平均错误率 | 多方来源 | 3-7% |
 
-## Implementation Notes
+## 实施说明
 
-### Metric Calculation Methods
+### 指标计算方法
 
-1. **Semantic Similarity**: Uses sentence-transformers (all-MiniLM-L6-v2)
-2. **Fact Checking**: Hybrid approach (exact match + semantic + external APIs)
-3. **Grammar Checking**: Pattern-based + NLTK dependency parsing
-4. **Logical Consistency**: Rule-based contradiction detection
-5. **Performance Measurement**: Python's time module with statistical aggregation
+1. **语义相似度**：使用sentence-transformers（all-MiniLM-L6-v2）模型
+2. **事实核查**：混合方法（精确匹配 + 语义分析 + 外部API）
+3. **语法校验**：基于规则模式 + NLTK依存句法分析
+4. **逻辑一致性**：基于规则的矛盾点检测
+5. **性能测量**：使用Python的time模块结合统计聚合方法
 
-### Confidence Intervals
+### 置信区间
 
-All metrics include confidence scores based on:
-- Amount of validation performed
-- Availability of ground truth
-- Model availability and quality
-- Sample size for statistical metrics
+所有指标均包含基于以下维度的置信度评分：
+- 验证执行的覆盖量
+- 基准事实的可用性
+- 模型的可用性与质量
+- 统计类指标的样本量
 
-### Continuous Improvement
+### 持续改进
 
-Metrics are regularly reviewed and updated based on:
-- New research in AI evaluation
-- User feedback and edge cases
-- Advances in evaluation techniques
-- Industry standards evolution
+指标体系会基于以下维度定期评审和更新：
+- 人工智能评估领域的最新研究成果
+- 用户反馈与边缘场景案例
+- 评估技术的发展进步
+- 行业标准的演进
 
 ---
 
-*Last Updated: January 2024*  
-*Version: 1.0.0*  
-*Maintainer: AI Testing Study Team*
+*最后更新时间：2024年1月*  
+*版本：1.0.0*  
+*维护方：人工智能测试研究团队*
